@@ -178,6 +178,7 @@ services:
     environment:
       SECRET_KEY: 0C6FdcPus2WkBzMi7vV5fp1X9KLNAHnZwQ8DTJjRrEhxYUyG4lbteaogSImq3O
       KEYCLOAK_CLIENT_SECRET: dev-secret-change-in-production
+      JWT_ALGORITHM: HS256
       JWT_ISSUER: http://keycloak:8080/realms/students-hub
       DATABASE_URL: postgresql+asyncpg://students_hub:dev_password@postgres:5432/students_hub
       REDIS_URL: redis://redis:6379/0

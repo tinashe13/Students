@@ -12,9 +12,11 @@ from app.db.base import Base
 from app.settings import get_settings
 
 # Import all models here to ensure they are registered with SQLAlchemy
-# from app.domain.users.models import *  # noqa
-# from app.domain.properties.models import *  # noqa
-# ... etc
+from app.domain.users.models import User, OAuthIdentity  # noqa: F401
+from app.domain.properties.models import Property, Amenity, PropertyAmenity, Availability, PropertyMedia  # noqa: F401
+from app.domain.search.models import SearchQuery  # noqa: F401
+from app.domain.bookings.models import Booking, Lease  # noqa: F401
+from app.domain.payments.models import PaymentMethod, Payment, Subscription  # noqa: F401
 
 settings = get_settings()
 

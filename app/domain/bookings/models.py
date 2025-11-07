@@ -14,11 +14,11 @@ from app.db.base import Base
 
 class BookingStatus(str, PyEnum):
     """Booking status"""
-    PENDING = "pending"
-    CONFIRMED = "confirmed"
-    CANCELLED = "cancelled"
-    EXPIRED = "expired"
-    COMPLETED = "completed"
+    PENDING = "PENDING"
+    CONFIRMED = "CONFIRMED"
+    CANCELLED = "CANCELLED"
+    EXPIRED = "EXPIRED"
+    COMPLETED = "COMPLETED"
 
 
 class Booking(Base):
@@ -120,10 +120,10 @@ class Booking(Base):
 
 class LeaseStatus(str, PyEnum):
     """Lease status"""
-    ACTIVE = "active"
-    EXPIRED = "expired"
-    TERMINATED = "terminated"
-    RENEWED = "renewed"
+    ACTIVE = "ACTIVE"
+    EXPIRED = "EXPIRED"
+    TERMINATED = "TERMINATED"
+    RENEWED = "RENEWED"
 
 
 class Lease(Base):

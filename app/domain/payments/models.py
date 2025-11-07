@@ -14,10 +14,10 @@ from app.db.base import Base
 
 class PaymentMethodType(str, PyEnum):
     """Payment method types"""
-    CARD = "card"
-    BANK_TRANSFER = "bank_transfer"
-    MOBILE_MONEY = "mobile_money"
-    WALLET = "wallet"
+    CARD = "CARD"
+    BANK_TRANSFER = "BANK_TRANSFER"
+    MOBILE_MONEY = "MOBILE_MONEY"
+    WALLET = "WALLET"
 
 
 class PaymentMethod(Base):
@@ -71,21 +71,21 @@ class PaymentMethod(Base):
 
 class PaymentStatus(str, PyEnum):
     """Payment status"""
-    PENDING = "pending"
-    PROCESSING = "processing"
-    SUCCEEDED = "succeeded"
-    FAILED = "failed"
-    CANCELLED = "cancelled"
-    REFUNDED = "refunded"
+    PENDING = "PENDING"
+    PROCESSING = "PROCESSING"
+    SUCCEEDED = "SUCCEEDED"
+    FAILED = "FAILED"
+    CANCELLED = "CANCELLED"
+    REFUNDED = "REFUNDED"
 
 
 class PaymentType(str, PyEnum):
     """Payment type"""
-    BOOKING_DEPOSIT = "booking_deposit"
-    RENT = "rent"
-    TICKET = "ticket"
-    ORDER = "order"
-    SUBSCRIPTION = "subscription"
+    BOOKING_DEPOSIT = "BOOKING_DEPOSIT"
+    RENT = "RENT"
+    TICKET = "TICKET"
+    ORDER = "ORDER"
+    SUBSCRIPTION = "SUBSCRIPTION"
 
 
 class Payment(Base):
@@ -172,10 +172,10 @@ class Payment(Base):
 
 class SubscriptionStatus(str, PyEnum):
     """Subscription status"""
-    ACTIVE = "active"
-    CANCELLED = "cancelled"
-    PAST_DUE = "past_due"
-    EXPIRED = "expired"
+    ACTIVE = "ACTIVE"
+    CANCELLED = "CANCELLED"
+    PAST_DUE = "PAST_DUE"
+    EXPIRED = "EXPIRED"
 
 
 class Subscription(Base):

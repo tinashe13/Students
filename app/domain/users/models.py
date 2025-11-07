@@ -4,7 +4,7 @@ from datetime import datetime
 from enum import Enum as PyEnum
 from uuid import UUID, uuid4
 
-from sqlalchemy import Boolean, DateTime, Enum, String, Text, func
+from sqlalchemy import Boolean, DateTime, Enum, ForeignKey, String, Text, func
 from sqlalchemy.dialects.postgresql import UUID as PGUUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -13,19 +13,19 @@ from app.db.base import Base
 
 class UserRole(str, PyEnum):
     """User roles in the system"""
-    STUDENT = "student"
-    LANDLORD = "landlord"
-    ORGANISER = "organiser"
-    SECURITY_COMPANY = "security_company"
-    ADMIN = "admin"
+    STUDENT = "STUDENT"
+    LANDLORD = "LANDLORD"
+    ORGANISER = "ORGANISER"
+    SECURITY_COMPANY = "SECURITY_COMPANY"
+    ADMIN = "ADMIN"
 
 
 class UserStatus(str, PyEnum):
     """User account status"""
-    ACTIVE = "active"
-    INACTIVE = "inactive"
-    SUSPENDED = "suspended"
-    PENDING_VERIFICATION = "pending_verification"
+    ACTIVE = "ACTIVE"
+    INACTIVE = "INACTIVE"
+    SUSPENDED = "SUSPENDED"
+    PENDING_VERIFICATION = "PENDING_VERIFICATION"
 
 
 class User(Base):
@@ -51,12 +51,12 @@ class User(Base):
     phone_verified: Mapped[bool] = mapped_column(Boolean, default=False)
     
     role: Mapped[UserRole] = mapped_column(
-        Enum(UserRole, name="user_role", schema="users"),
+        Enum(UserRole, name="user_role", schema="users", values_callable=lambda x: [e.value for e in x]),
         nullable=False,
         default=UserRole.STUDENT,
     )
     status: Mapped[UserStatus] = mapped_column(
-        Enum(UserStatus, name="user_status", schema="users"),
+        Enum(UserStatus, name="user_status", schema="users", values_callable=lambda x: [e.value for e in x]),
         nullable=False,
         default=UserStatus.PENDING_VERIFICATION,
     )
@@ -99,10 +99,10 @@ class User(Base):
 
 class OAuthProvider(str, PyEnum):
     """Supported OAuth providers"""
-    GOOGLE = "google"
-    FACEBOOK = "facebook"
-    GITHUB = "github"
-    KEYCLOAK = "keycloak"
+    GOOGLE = "GOOGLE"
+    FACEBOOK = "FACEBOOK"
+    GITHUB = "GITHUB"
+    KEYCLOAK = "KEYCLOAK"
 
 
 class OAuthIdentity(Base):
@@ -117,6 +117,7 @@ class OAuthIdentity(Base):
     )
     user_id: Mapped[UUID] = mapped_column(
         PGUUID(as_uuid=True),
+        ForeignKey("users.users.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )

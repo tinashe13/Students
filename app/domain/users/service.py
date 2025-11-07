@@ -50,7 +50,7 @@ class UserService:
                 detail="Password does not meet security requirements",
             )
         
-        # Create user
+        # Create user with ACTIVE status (verification can be done later)
         user = User(
             email=user_data.email,
             password_hash=hash_password(user_data.password),
@@ -58,7 +58,7 @@ class UserService:
             last_name=user_data.last_name,
             phone=user_data.phone,
             role=user_data.role,
-            status=UserStatus.PENDING_VERIFICATION,
+            status=UserStatus.ACTIVE,  # Allow login without verification
         )
         
         user = await self.repo.create(user)
@@ -86,8 +86,9 @@ class UserService:
                 detail="Invalid credentials",
             )
         
-        # Check if user is active
-        if user.status != UserStatus.ACTIVE:
+        # Check if user account is not suspended/inactive
+        # Allow PENDING_VERIFICATION and ACTIVE users to login
+        if user.status in [UserStatus.SUSPENDED, UserStatus.INACTIVE]:
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
                 detail=f"Account is {user.status.value}",

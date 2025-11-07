@@ -24,21 +24,21 @@ from app.db.base import Base
 
 class PropertyType(str, PyEnum):
     """Types of properties"""
-    APARTMENT = "apartment"
-    HOUSE = "house"
-    STUDIO = "studio"
-    SHARED_ROOM = "shared_room"
-    STUDENT_HALL = "student_hall"
-    HOSTEL = "hostel"
+    APARTMENT = "APARTMENT"
+    HOUSE = "HOUSE"
+    STUDIO = "STUDIO"
+    SHARED_ROOM = "SHARED_ROOM"
+    STUDENT_HALL = "STUDENT_HALL"
+    HOSTEL = "HOSTEL"
 
 
 class PropertyStatus(str, PyEnum):
     """Property listing status"""
-    DRAFT = "draft"
-    ACTIVE = "active"
-    INACTIVE = "inactive"
-    RENTED = "rented"
-    MAINTENANCE = "maintenance"
+    DRAFT = "DRAFT"
+    ACTIVE = "ACTIVE"
+    INACTIVE = "INACTIVE"
+    RENTED = "RENTED"
+    MAINTENANCE = "MAINTENANCE"
 
 
 class Property(Base):
@@ -201,10 +201,10 @@ class PropertyAmenity(Base):
 
 class AvailabilityStatus(str, PyEnum):
     """Availability slot status"""
-    AVAILABLE = "available"
-    RESERVED = "reserved"
-    BOOKED = "booked"
-    BLOCKED = "blocked"
+    AVAILABLE = "AVAILABLE"
+    RESERVED = "RESERVED"
+    BOOKED = "BOOKED"
+    BLOCKED = "BLOCKED"
 
 
 class Availability(Base):
@@ -256,9 +256,9 @@ class Availability(Base):
 
 class MediaType(str, PyEnum):
     """Media file types"""
-    IMAGE = "image"
-    VIDEO = "video"
-    VIRTUAL_TOUR = "virtual_tour"
+    IMAGE = "IMAGE"
+    VIDEO = "VIDEO"
+    VIRTUAL_TOUR = "VIRTUAL_TOUR"
 
 
 class PropertyMedia(Base):
